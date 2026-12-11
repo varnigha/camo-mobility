@@ -1,0 +1,362 @@
+/* CAMO URBANA — specification-led layout inspired by the supplied reference */
+
+.urbana-page {
+  --u-bg: #f7f7f5;
+  --u-ink: #242923;
+  --u-heading: #29372c;
+  --u-muted: #72776f;
+  --u-accent: #637b58;
+  --u-line: #d8dbd4;
+
+  width: 100%;
+  overflow: clip;
+  color: var(--u-ink);
+  background: var(--u-bg);
+  font-family: Aptos, "Segoe UI", Arial, sans-serif;
+}
+
+.urbana-page *,
+.urbana-page *::before,
+.urbana-page *::after {
+  box-sizing: border-box;
+}
+
+/* Compact, aligned hero */
+.urbana-hero {
+  display: grid;
+  grid-template-columns: minmax(330px, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(22px, 3.2vw, 48px);
+  width: min(100%, 1440px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 28px clamp(28px, 5.5vw, 80px) 14px;
+}
+
+.urbana-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 500px;
+}
+
+.urbana-eyebrow,
+.urbana-section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--u-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.urbana-eyebrow {
+  margin-bottom: 18px;
+}
+
+.urbana-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--u-accent);
+}
+
+.urbana-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  font-size: clamp(64px, 6.8vw, 96px);
+  font-weight: 500;
+  letter-spacing: -.085em;
+  line-height: .84;
+  animation: urbana-heading-reveal .7s ease-out both;
+}
+
+.urbana-title-main,
+.urbana-title-accent {
+  display: block;
+  margin: 0;
+  font: inherit;
+}
+
+.urbana-title-main { color: #242923; }
+
+.urbana-title-accent {
+  margin-top: 8px;
+  color: var(--u-accent);
+}
+
+.urbana-category {
+  margin: 22px 0 0;
+  color: #39443a;
+  font-size: clamp(18px, 1.45vw, 22px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.urbana-hero-description {
+  max-width: 380px;
+  margin: 11px 0 0;
+  color: #72776f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.urbana-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+.urbana-hero-visual::before,
+.urbana-hero-visual::after {
+  content: none !important;
+  display: none !important;
+}
+
+.urbana-hero-visual img {
+  display: block;
+  width: 100%;
+  max-width: 740px;
+  max-height: 365px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: urbana-image-reveal .8s ease-out .08s both;
+}
+
+/* Specifications: full-width ruled rows, aligned like the reference */
+.urbana-product {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding: 12px clamp(28px, 5.5vw, 80px) 42px;
+}
+
+.urbana-product-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 14px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--u-line);
+}
+
+.urbana-section-eyebrow {
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+
+.urbana-heading-title h2 {
+  max-width: 720px;
+  margin: 0;
+  color: var(--u-heading);
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+  animation: urbana-heading-reveal .65s ease-out both;
+}
+
+.urbana-product-intro {
+  max-width: 470px;
+  margin: 0;
+  color: #72776f;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.urbana-spec-list {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  border-top: 1px solid var(--u-line);
+}
+
+.urbana-spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 28px;
+  min-height: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--u-line);
+  opacity: 0;
+  animation: urbana-row-enter .55s ease-out forwards;
+  animation-delay: calc(var(--spec-index, 0) * 55ms + 100ms);
+}
+
+.urbana-spec-label {
+  color: #747971;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.urbana-spec-value {
+  justify-self: start;
+  color: #252923;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Gentle animation only; no blur or heavy effects */
+@keyframes urbana-heading-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes urbana-image-reveal {
+  from { opacity: 0; transform: translateY(13px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes urbana-row-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .urbana-hero-title,
+  .urbana-hero-visual img,
+  .urbana-heading-title h2,
+  .urbana-spec-row {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .urbana-hero {
+    grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+    gap: 20px;
+    padding: 26px 5vw 12px;
+  }
+
+  .urbana-hero-title {
+    font-size: clamp(58px, 8vw, 82px);
+  }
+
+  .urbana-hero-visual img {
+    max-height: 310px;
+  }
+
+  .urbana-product {
+    padding: 12px 5vw 38px;
+  }
+
+  .urbana-product-heading {
+    gap: 18px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .urbana-spec-row {
+    min-height: 0;
+    padding: 9px 0;
+  }
+
+  .urbana-spec-label { font-size: 15px; }
+  .urbana-spec-value { font-size: 16px; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .urbana-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 30px 21px 10px;
+  }
+
+  .urbana-hero-copy { max-width: none; }
+
+  .urbana-eyebrow {
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+
+  .urbana-hero-title {
+    font-size: clamp(62px, 16.5vw, 86px);
+  }
+
+  .urbana-category {
+    margin-top: 18px;
+    font-size: 18px;
+  }
+
+  .urbana-hero-description {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .urbana-hero-visual img {
+    max-height: 260px;
+  }
+
+  .urbana-product {
+    padding: 12px 21px 34px;
+  }
+
+  .urbana-product-heading {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .urbana-heading-title h2 {
+    font-size: clamp(30px, 8vw, 39px);
+  }
+
+  .urbana-product-intro {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .urbana-spec-row {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    column-gap: 14px;
+    min-height: 0;
+    padding: 9px 0;
+  }
+
+  .urbana-spec-label {
+    font-size: 13px;
+  }
+
+  .urbana-spec-value {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .urbana-spec-row {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    column-gap: 12px;
+  }
+
+  .urbana-spec-label { font-size: 13px; }
+  .urbana-spec-value { font-size: 14px; }
+}

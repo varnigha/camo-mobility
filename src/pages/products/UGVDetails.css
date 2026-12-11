@@ -1,0 +1,356 @@
+
+/* =========================================================
+   CAMO UGV — COMPACT PRODUCT DETAIL PAGE
+   Premium neutral styling with reduced whitespace
+   ========================================================= */
+
+.ugv-page {
+  --ugv-bg: #f7f7f5;
+  --ugv-ink: #252724;
+  --ugv-muted: #6d716a;
+  --ugv-green: #687d5b;
+  --ugv-line: #d9dcd5;
+
+  width: 100%;
+  margin: 0;
+  color: var(--ugv-ink);
+  background: var(--ugv-bg);
+  font-family: Aptos, "Segoe UI", Arial, sans-serif;
+  overflow: clip;
+}
+
+.ugv-page *,
+.ugv-page *::before,
+.ugv-page *::after {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.ugv-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+
+  min-height: 0;
+  padding: 38px 5% 24px;
+
+  background: var(--ugv-bg);
+}
+
+.ugv-hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+  min-width: 0;
+}
+
+/* Main CAMO UGV title */
+
+.ugv-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  margin: 0;
+  color: var(--ugv-ink);
+
+  font-size: clamp(76px, 8vw, 118px);
+  font-weight: 400;
+  letter-spacing: -0.085em;
+  line-height: 0.82;
+}
+
+.ugv-title-brand,
+.ugv-title-model {
+  display: block;
+  margin: 0;
+}
+
+.ugv-title-brand {
+  color: var(--ugv-ink);
+  font-weight: 650;
+}
+
+.ugv-title-model {
+  margin-top: 0.035em;
+  color: var(--ugv-green);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+}
+
+/* Product category */
+
+.ugv-category {
+  max-width: 520px;
+  margin: 18px 0 0;
+
+  color: var(--ugv-ink);
+  font-size: clamp(27px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+/* Hero description */
+
+.ugv-hero-description {
+  max-width: 480px;
+  margin: 14px 0 0;
+
+  color: var(--ugv-muted);
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Product image */
+
+.ugv-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ugv-image-glow {
+  position: absolute;
+  inset: 14% 6% 12%;
+  z-index: -1;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(225, 226, 221, 0.45) 0%,
+    rgba(247, 247, 245, 0) 70%
+  );
+
+  filter: blur(10px);
+}
+
+.ugv-product-image {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 34vw, 440px);
+  max-width: 700px;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* PRODUCT DETAILS */
+
+.ugv-product {
+  width: 100%;
+  margin: 0;
+  padding: 24px 5% 34px;
+
+  border-top: 1px solid var(--ugv-line);
+  background: var(--ugv-bg);
+}
+
+.ugv-product-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: center;
+
+  gap: clamp(22px, 3.5vw, 48px);
+  margin: 0 0 20px;
+}
+
+.ugv-heading-copy {
+  min-width: 0;
+}
+
+.ugv-heading-copy h2 {
+  max-width: 650px;
+  margin: 0;
+
+  color: var(--ugv-ink);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.ugv-product-intro {
+  max-width: 620px;
+  margin: 0;
+
+  color: var(--ugv-muted);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Specifications */
+
+.ugv-spec-list {
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--ugv-line);
+}
+
+.ugv-spec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+
+  gap: 20px;
+  min-height: 48px;
+  padding: 10px 0;
+
+  border-bottom: 1px solid var(--ugv-line);
+}
+
+.ugv-spec-label {
+  color: #72766e;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.ugv-spec-value {
+  color: var(--ugv-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .ugv-hero {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    padding: 32px 4% 20px;
+  }
+
+  .ugv-hero-title {
+    font-size: clamp(70px, 9vw, 98px);
+  }
+
+  .ugv-category {
+    font-size: clamp(26px, 3.3vw, 35px);
+  }
+
+  .ugv-product-image {
+    height: clamp(280px, 38vw, 380px);
+  }
+
+  .ugv-product {
+    padding: 22px 4% 30px;
+  }
+
+  .ugv-product-heading {
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  .ugv-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+
+    padding: 28px 22px 16px;
+  }
+
+  .ugv-hero-copy {
+    max-width: 100%;
+  }
+
+  .ugv-hero-title {
+    font-size: clamp(68px, 16vw, 92px);
+    line-height: 0.84;
+  }
+
+  .ugv-category {
+    max-width: 100%;
+    margin-top: 16px;
+
+    font-size: clamp(26px, 7vw, 34px);
+  }
+
+  .ugv-hero-description {
+    max-width: 100%;
+    margin-top: 12px;
+
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ugv-hero-visual {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .ugv-product-image {
+    height: min(62vw, 280px);
+    max-height: 280px;
+  }
+
+  .ugv-product {
+    padding: 20px 22px 28px;
+  }
+
+  .ugv-product-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .ugv-heading-copy h2 {
+    font-size: clamp(28px, 7.5vw, 36px);
+  }
+
+  .ugv-product-intro {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ugv-spec-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+
+    min-height: 0;
+    padding: 11px 0;
+  }
+
+  .ugv-spec-label {
+    font-size: 13px;
+  }
+
+  .ugv-spec-value {
+    font-size: 14px;
+  }
+}
+
+/* IMAGE ANIMATION */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ugv-product-image {
+    animation: ugv-image-enter 650ms ease-out both;
+  }
+
+  @keyframes ugv-image-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

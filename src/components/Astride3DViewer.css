@@ -1,0 +1,182 @@
+
+.astride3d-viewer {
+  width: 100%;
+  min-width: 0;
+}
+
+.astride3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 43vw, 540px);
+  overflow: hidden;
+  background: #f5f6f3;
+}
+
+.astride3d-stage model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: #647d69;
+  --progress-bar-height: 2px;
+  cursor: grab;
+}
+
+.astride3d-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #f5f6f3;
+  color: #627468;
+  font-size: 10px;
+  letter-spacing: .15em;
+  pointer-events: none;
+}
+
+.astride3d-loading-bar {
+  width: 180px;
+  height: 3px;
+  overflow: hidden;
+  background: #dce2dc;
+}
+
+.astride3d-loading-bar div {
+  height: 100%;
+  background: #647d69;
+  transition: width .2s ease;
+}
+
+.astride3d-loading small {
+  color: #8a948c;
+  font-size: 10px;
+}
+
+.astride3d-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #f5f6f3;
+  text-align: center;
+}
+
+.astride3d-error p {
+  color: #354039;
+  font-size: 15px;
+}
+
+.astride3d-error small {
+  color: #78827a;
+  font-size: 11px;
+}
+
+.astride3d-drag-label {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  padding: 12px 17px;
+  color: white;
+  background: rgba(48, 56, 50, .88);
+  font-size: 10px;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+.astride3d-angle-control {
+  display: grid;
+  grid-template-columns: auto minmax(100px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid #d9dfd8;
+}
+
+.astride3d-control-label {
+  color: #718076;
+  font-size: 10px;
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+
+.astride3d-angle-control input {
+  width: 100%;
+  height: 3px;
+  accent-color: #647d69;
+  cursor: pointer;
+}
+
+.astride3d-angle-value {
+  min-width: 42px;
+  color: #68776d;
+  font-size: 11px;
+  text-align: right;
+}
+
+.astride3d-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 14px;
+}
+
+.astride3d-toolbar button {
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #647168;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.astride3d-toolbar button:hover {
+  border-color: #cbd4cb;
+  color: #344239;
+}
+
+.astride3d-toolbar button.active {
+  color: #fff;
+  background: #35483b;
+  border-color: #35483b;
+}
+
+.astride3d-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 5px;
+  background: #d8ded7;
+}
+
+@media (max-width: 680px) {
+  .astride3d-stage {
+    height: 340px;
+  }
+
+  .astride3d-angle-control {
+    grid-template-columns: auto minmax(80px, 1fr) auto;
+    gap: 10px;
+  }
+
+  .astride3d-control-label {
+    font-size: 8px;
+  }
+
+  .astride3d-toolbar {
+    gap: 3px;
+  }
+
+  .astride3d-toolbar button {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,105 @@
+/* =========================================
+   CAMO — BACK TO TOP BUTTON
+========================================= */
+
+.back-to-top {
+  position: fixed;
+  z-index: 1100;
+
+  right: 28px;
+  bottom: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  border: 1px solid #d6d8d5;
+  border-radius: 50%;
+
+  color: #414442;
+  background: #f7f7f5;
+
+  box-shadow: 0 5px 18px rgba(40, 43, 41, 0.09);
+
+  text-decoration: none;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(9px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* SHOW AFTER SCROLL */
+
+.back-to-top--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* HOVER */
+
+.back-to-top:hover {
+  color: #ffffff;
+  background: #414442;
+  border-color: #414442;
+  transform: translateY(-3px);
+}
+
+.back-to-top svg {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-2px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .back-to-top {
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .back-to-top {
+    right: 15px;
+    bottom: 15px;
+    width: 43px;
+    height: 43px;
+  }
+
+  .back-to-top svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top svg {
+    transition: none;
+  }
+}

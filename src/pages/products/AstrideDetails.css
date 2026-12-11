@@ -1,0 +1,954 @@
+/* CAMO ASTRIDE — refined product detail page */
+.astride-detail-page {
+  --astride-bg: #f7f7f5;
+  --astride-paper: #fcfcfa;
+  --astride-soft: #eef1ec;
+  --astride-ink: #303832;
+  --astride-copy: #555f57;
+  --astride-muted: #7a857d;
+  --astride-green: #718875;
+  --astride-line: #dce2db;
+  width: 100%;
+  overflow: clip;
+  color: var(--astride-copy);
+  background: var(--astride-bg);
+  font-family: Aptos, "Segoe UI", Arial, sans-serif;
+}
+.astride-detail-page *, .astride-detail-page *::before, .astride-detail-page *::after { box-sizing: border-box; }
+.astride-shell { width: min(1320px, 92%); margin: 0 auto; }
+.astride-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 15px; color: var(--astride-green); font-size: 13px; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
+.astride-eyebrow > span { width: 30px; height: 1px; flex: 0 0 30px; background: var(--astride-green); }
+.astride-detail-page [data-astride-reveal] { opacity: 1; transform: none; }
+.astride-detail-page.astride-motion-ready [data-astride-reveal] { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 500ms cubic-bezier(.2,.7,.2,1), transform 500ms cubic-bezier(.2,.7,.2,1); transition-delay: var(--astride-delay, 0ms); }
+.astride-detail-page.astride-motion-ready [data-astride-reveal].is-visible { opacity: 1; transform: translate3d(0,0,0); }
+
+/* Hero */
+.astride-hero { padding: 18px 0 22px; background: var(--astride-bg); }
+.astride-hero-grid { display: grid; grid-template-columns: minmax(270px, .78fr) minmax(0, 1.22fr); align-items: center; gap: clamp(22px, 3vw, 40px); }
+.astride-hero-copy { min-width: 0; }
+.astride-brand { margin: 0 0 4px; color: var(--astride-ink); font-size: clamp(27px, 2.7vw, 36px); line-height: 1; letter-spacing: -.05em; }
+.astride-hero-copy h1 { margin: 0; color: #7d8b80; font-size: clamp(58px, 6.5vw, 86px); font-weight: 400; line-height: .98; letter-spacing: -.065em; }
+.astride-tagline { margin: 16px 0 10px; color: #455248; font-size: 15px; letter-spacing: .07em; text-transform: uppercase; }
+.astride-intro { max-width: 470px; margin: 0; color: var(--astride-copy); font-size: 18px; line-height: 1.7; }
+
+/* Gallery — transparent stage so transparent product PNGs blend with page */
+.astride-gallery { width: 100%; min-width: 0; }
+.astride-gallery-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(280px, 30vw, 390px); overflow: hidden; background: transparent; }
+.astride-gallery-main { display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; animation: astrideImageIn 420ms ease both; }
+@keyframes astrideImageIn { from { opacity: .65; transform: scale(1.01); } to { opacity: 1; transform: scale(1); } }
+.astride-gallery-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 8px; }
+.astride-gallery-thumbs { display: flex; gap: 8px; }
+.astride-thumb { width: 64px; height: 48px; padding: 0; overflow: hidden; border: 1px solid transparent; border-radius: 3px; background: transparent; cursor: pointer; opacity: .72; transition: opacity 180ms ease, border-color 180ms ease; }
+.astride-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.astride-thumb:hover, .astride-thumb.is-active { border-color: var(--astride-green); opacity: 1; }
+.astride-gallery-caption { color: var(--astride-muted); font-size: 13px; }
+
+/* Product video */
+.astride-content-shell { padding-bottom: 12px; }
+.astride-film-section { display: grid; grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(22px, 3vw, 40px); padding: 22px 0 26px; border-top: 1px solid var(--astride-line); border-bottom: 1px solid var(--astride-line); }
+.astride-film-copy h2, .astride-section-heading h2 { max-width: 470px; margin: 0 0 12px; color: var(--astride-ink); font-size: clamp(34px, 3.7vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -.04em; }
+.astride-film-copy > p:last-of-type, .astride-section-heading > p:last-child { margin: 0; color: var(--astride-muted); font-size: 18px; line-height: 1.65; }
+.astride-film-frame { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 0; background: transparent; }
+.astride-film { display: block; width: min(100%, 420px); max-height: 440px; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent; }
+.astride-video-error { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px; padding: 24px; color: var(--astride-copy); text-align: center; }
+.astride-video-error p { margin: 0 0 8px; font-size: 16px; }
+.astride-video-error small { color: var(--astride-muted); font-size: 14px; line-height: 1.6; }
+.astride-video-error button { margin-top: 14px; padding: 9px 14px; border: 1px solid #9eab9f; color: var(--astride-ink); background: transparent; font: inherit; cursor: pointer; }
+
+/* Sensor image with callouts already embedded in the supplied transparent image */
+.astride-sensor-section, .astride-gaits-section { padding: 28px 0 26px; border-bottom: 1px solid var(--astride-line); }
+.astride-section-heading { max-width: 720px; margin-bottom: 14px; }
+.astride-sensor-figure { display: flex; justify-content: center; margin: 0; }
+.astride-sensor-figure img { display: block; width: min(100%, 760px); max-height: 460px; height: auto; object-fit: contain; background: transparent; }
+.astride-sensor-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+.astride-sensor-points article { padding-top: 12px; border-top: 1px solid var(--astride-line); }
+.astride-sensor-points h3 { margin: 0 0 5px; color: var(--astride-ink); font-size: 19px; font-weight: 500; }
+.astride-sensor-points p { margin: 0; color: var(--astride-copy); font-size: 16px; line-height: 1.55; }
+
+/* Gaits — actual video/GIF assets to be inserted when supplied */
+.astride-gaits-video-wrap { display: flex; justify-content: center; width: 100%; }
+.astride-gaits-video { display: block; width: min(100%, 760px); max-height: 480px; height: auto; object-fit: contain; background: transparent; }
+.astride-gaits-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(100%, 760px); min-height: 260px; padding: 28px; text-align: center; border: 1px dashed var(--astride-line); color: var(--astride-muted); }
+.astride-gaits-placeholder p { margin: 0 0 8px; color: var(--astride-ink); font-size: 19px; }
+.astride-gaits-placeholder span { font-size: 14px; line-height: 1.6; }
+.astride-gaits-sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(100%, 760px); margin: 12px auto 0; }
+.astride-gait-sequence-item { display: flex; align-items: baseline; gap: 12px; padding-top: 10px; border-top: 1px solid var(--astride-line); }
+.astride-gait-sequence-item span { color: var(--astride-green); font-size: 12px; letter-spacing: .08em; }
+.astride-gait-sequence-item strong { color: var(--astride-ink); font-size: 20px; font-weight: 400; }
+
+/* Specifications */
+.astride-specifications { padding: 28px 0 12px; }
+.astride-specifications-top { display: flex; align-items: end; justify-content: space-between; gap: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--astride-line); }
+.astride-specifications-top .astride-eyebrow { margin-bottom: 9px; }
+.astride-specifications-top h2 { margin: 0; color: var(--astride-ink); font-size: clamp(34px, 3.8vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -.04em; }
+.astride-specifications-intro { max-width: 400px; margin: 0 0 2px; color: var(--astride-muted); font-size: 17px; line-height: 1.65; }
+.astride-spec-groups { display: flex; flex-direction: column; }
+.astride-spec-group { display: grid; grid-template-columns: minmax(240px, .62fr) minmax(0, 1.38fr); gap: clamp(20px, 3vw, 38px); padding: 18px 0 16px; border-bottom: 1px solid var(--astride-line); }
+.astride-spec-heading { display: block; }
+.astride-spec-label { margin: 0 0 8px; color: var(--astride-green); font-size: 13px; letter-spacing: .12em; }
+.astride-spec-heading h3 { margin: 0; color: var(--astride-ink); font-size: 24px; font-weight: 400; line-height: 1.35; }
+.astride-spec-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; row-gap: 12px; }
+.astride-spec-item { min-width: 0; padding-top: 7px; border-top: 1px solid rgba(220,226,219,.95); }
+.astride-spec-item h4 { margin: 0 0 6px; color: #3f4b42; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.astride-spec-item p { margin: 0; color: #606a62; font-size: 16px; line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .astride-shell { width: 90%; }
+  .astride-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .astride-hero-copy { max-width: 720px; }
+  .astride-gallery-stage { height: clamp(300px, 58vw, 450px); }
+  .astride-film-section { grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr); gap: 22px; }
+  .astride-spec-group { grid-template-columns: minmax(190px, .55fr) minmax(0, 1.45fr); gap: 22px; }
+  .astride-specifications-top { align-items: flex-start; }
+  .astride-sensor-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .astride-shell { width: 88%; }
+  .astride-hero { padding: 18px 0 20px; }
+  .astride-hero-grid { gap: 14px; }
+  .astride-hero-copy h1 { font-size: 58px; }
+  .astride-intro { font-size: 17px; }
+  .astride-gallery-stage { height: min(95vw, 390px); }
+  .astride-film-section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 0 24px; }
+  .astride-film-copy h2, .astride-section-heading h2 { font-size: 34px; }
+  .astride-film-copy > p:last-of-type, .astride-section-heading > p:last-child { font-size: 16px; }
+  .astride-film { width: min(100%, 360px); max-height: 400px; }
+  .astride-sensor-section, .astride-gaits-section { padding: 24px 0; }
+  .astride-sensor-points { gap: 14px; }
+  .astride-sensor-points h3 { font-size: 18px; }
+  .astride-sensor-points p { font-size: 15px; }
+  .astride-gaits-video { width: 100%; max-height: 360px; }
+  .astride-gaits-placeholder { min-height: 210px; padding: 20px; }
+  .astride-gaits-sequence { gap: 12px; }
+  .astride-gait-sequence-item { gap: 8px; }
+  .astride-gait-sequence-item strong { font-size: 18px; }
+  .astride-specifications { padding: 24px 0 12px; }
+  .astride-specifications-top { display: block; padding-bottom: 14px; }
+  .astride-specifications-top h2 { font-size: 34px; }
+  .astride-specifications-intro { margin-top: 10px; font-size: 16px; }
+  .astride-spec-group { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0 14px; }
+  .astride-spec-heading h3 { font-size: 22px; }
+  .astride-spec-items { column-gap: 16px; row-gap: 12px; }
+  .astride-spec-item h4 { font-size: 15px; }
+  .astride-spec-item p { font-size: 15px; }
+}
+@media (max-width: 390px) {
+  .astride-spec-items { grid-template-columns: minmax(0, 1fr); }
+  .astride-sensor-points { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astride-detail-page *, .astride-detail-page *::before, .astride-detail-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .astride-detail-page [data-astride-reveal], .astride-detail-page [data-astride-reveal].is-visible { opacity: 1; transform: none; }
+}
+
+/* Compact spacing pass — reduce excess vertical whitespace throughout ASTRIDE */
+.astride-shell { width: min(1380px, 94%); }
+.astride-hero { padding: 10px 0 12px; }
+.astride-hero-grid { gap: clamp(16px, 2vw, 26px); }
+.astride-hero-copy h1 { font-size: clamp(54px, 6vw, 78px); }
+.astride-tagline { margin: 10px 0 7px; }
+.astride-intro { line-height: 1.55; }
+.astride-gallery-stage { height: clamp(250px, 27vw, 340px); }
+.astride-gallery-footer { padding-top: 5px; }
+.astride-content-shell { padding-bottom: 4px; }
+.astride-film-section { gap: clamp(16px, 2vw, 28px); padding: 16px 0 18px; }
+.astride-film-copy h2, .astride-section-heading h2 { margin-bottom: 8px; }
+.astride-film-copy > p:last-of-type, .astride-section-heading > p:last-child { line-height: 1.5; }
+.astride-film { width: min(100%, 380px); max-height: 390px; }
+.astride-sensor-section, .astride-gaits-section { padding: 18px 0 20px; }
+.astride-section-heading { margin-bottom: 9px; }
+.astride-sensor-figure img { width: min(100%, 700px); max-height: 400px; }
+.astride-sensor-points { gap: 12px; margin-top: 8px; }
+.astride-sensor-points article { padding-top: 8px; }
+.astride-sensor-points h3 { margin-bottom: 3px; }
+.astride-gaits-video { width: min(100%, 700px); max-height: 400px; }
+.astride-gaits-sequence { margin-top: 8px; }
+.astride-gait-sequence-item { padding-top: 7px; }
+.astride-specifications { padding: 20px 0 8px; }
+.astride-specifications-top { gap: 16px; padding-bottom: 10px; }
+.astride-specifications-top h2 { font-size: clamp(32px, 3.5vw, 44px); }
+.astride-specifications-intro { line-height: 1.5; }
+.astride-spec-group { gap: clamp(16px, 2.2vw, 28px); padding: 13px 0 12px; }
+.astride-spec-label { margin-bottom: 5px; }
+.astride-spec-heading h3 { font-size: 22px; line-height: 1.25; }
+.astride-spec-items { row-gap: 9px; }
+.astride-spec-item { padding-top: 5px; }
+.astride-spec-item h4 { margin-bottom: 3px; }
+.astride-spec-item p { line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .astride-hero { padding: 10px 0 14px; }
+  .astride-hero-grid { gap: 14px; }
+  .astride-gallery-stage { height: clamp(260px, 52vw, 380px); }
+  .astride-film-section { gap: 16px; padding: 16px 0; }
+  .astride-spec-group { gap: 16px; }
+}
+@media (max-width: 640px) {
+  .astride-shell { width: 92%; }
+  .astride-hero { padding: 12px 0 10px; }
+  .astride-hero-grid { gap: 8px; }
+  .astride-hero-copy h1 { font-size: 52px; }
+  .astride-tagline { margin: 8px 0 6px; }
+  .astride-gallery-stage { height: min(82vw, 320px); }
+  .astride-gallery-footer { padding-top: 3px; }
+  .astride-film-section { gap: 10px; padding: 16px 0; }
+  .astride-film-copy h2, .astride-section-heading h2 { font-size: 30px; margin-bottom: 6px; }
+  .astride-film { width: min(100%, 320px); max-height: 340px; }
+  .astride-sensor-section, .astride-gaits-section { padding: 16px 0; }
+  .astride-sensor-figure img { width: min(100%, 560px); max-height: 320px; }
+  .astride-sensor-points { margin-top: 7px; gap: 10px; }
+  .astride-gaits-video { max-height: 320px; }
+  .astride-gaits-sequence { margin-top: 7px; }
+  .astride-specifications { padding: 18px 0 6px; }
+  .astride-spec-group { padding: 12px 0; gap: 8px; }
+}
+
+/* Alternating editorial layout: media left, right, left; headings switch sides */
+.astride-film-section {
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.astride-film-frame { grid-column: 1; grid-row: 1; }
+.astride-film-copy { grid-column: 2; grid-row: 1; }
+.astride-film { width: min(100%, 520px); max-height: 360px; }
+
+.astride-sensor-section {
+  display: grid;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+.astride-sensor-copy { grid-column: 1; grid-row: 1; max-width: none; margin: 0; }
+.astride-sensor-figure { grid-column: 2; grid-row: 1; }
+.astride-sensor-figure img { width: min(100%, 600px); max-height: 370px; }
+.astride-sensor-points { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+
+.astride-gaits-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+.astride-gaits-video-wrap { grid-column: 1; grid-row: 1; }
+.astride-gaits-copy { grid-column: 2; grid-row: 1; max-width: none; margin: 0; }
+.astride-gaits-video { width: min(100%, 520px); max-height: 360px; }
+.astride-gaits-sequence { grid-template-columns: minmax(0, 1fr); width: 100%; margin: 18px 0 0; gap: 10px; }
+.astride-gait-sequence-item { padding-top: 8px; }
+
+@media (max-width: 900px) {
+  .astride-film-section, .astride-sensor-section, .astride-gaits-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .astride-film-frame, .astride-sensor-figure, .astride-gaits-video-wrap,
+  .astride-film-copy, .astride-sensor-copy, .astride-gaits-copy {
+    grid-column: 1; grid-row: auto;
+  }
+  .astride-film-frame, .astride-sensor-figure, .astride-gaits-video-wrap { order: 1; }
+  .astride-film-copy, .astride-sensor-copy, .astride-gaits-copy { order: 2; }
+  .astride-sensor-figure img { width: min(100%, 580px); }
+  .astride-gaits-sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .astride-film { width: min(100%, 360px); max-height: 300px; }
+  .astride-sensor-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .astride-gaits-video { width: min(100%, 400px); max-height: 300px; }
+  .astride-gaits-sequence { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Latest requested refinements */
+.astride-gallery-main,
+.astride-thumb img {
+  /* Blend the white studio background into the site's warm off-white canvas. */
+  mix-blend-mode: multiply;
+}
+.astride-gallery-stage {
+  background: #f7f7f5;
+}
+.astride-gallery-footer {
+  justify-content: flex-start;
+}
+.astride-sensor-copy {
+  padding-left: clamp(14px, 2.2vw, 30px);
+}
+.astride-gait-sequence-item {
+  display: block;
+  padding: 14px 0 12px;
+  border-top: 1px solid var(--astride-line);
+}
+.astride-gait-sequence-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.astride-gait-sequence-item p {
+  margin: 7px 0 0 32px;
+  color: var(--astride-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.astride-gaits-sequence {
+  gap: 0;
+}
+@media (max-width: 900px) {
+  .astride-sensor-copy {
+    padding-left: 0;
+  }
+}
+
+
+/* Product demo may contain a light matte; the gait WebM has a real alpha channel. */
+.astride-film {
+  background: transparent !important;
+  mix-blend-mode: multiply;
+}
+
+.astride-gaits-video {
+  background: transparent !important;
+  mix-blend-mode: normal;
+}
+
+.astride-film {
+  width: min(100%, 500px);
+  max-height: 360px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.astride-gaits-video {
+  width: min(100%, 500px);
+  max-height: 360px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.astride-gaits-copy .astride-section-heading h2,
+.astride-gaits-copy h2 {
+  margin-bottom: 9px;
+}
+
+.astride-gaits-sequence {
+  gap: 0 !important;
+  margin-top: 14px !important;
+}
+
+.astride-gait-sequence-item {
+  padding-top: 8px !important;
+  padding-bottom: 5px;
+}
+
+.astride-gait-sequence-title {
+  gap: 12px !important;
+}
+
+.astride-gait-sequence-title strong {
+  letter-spacing: -0.015em;
+}
+
+.astride-gait-sequence-item p {
+  margin-top: 4px !important;
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.42;
+}
+
+.astride-specifications-intro {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .astride-film,
+  .astride-gaits-video {
+    width: min(100%, 440px);
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .astride-film,
+  .astride-gaits-video {
+    width: min(100%, 360px);
+    max-height: 280px;
+  }
+  .astride-gait-sequence-item p {
+    font-size: 14px;
+  }
+}
+.astride-video-frame {
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+.astride-gait-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.15);
+  display: block;
+}
+
+/* Center ASTRIDE product gallery */
+
+.astride-gallery {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.astride-gallery-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.astride-gallery-main {
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.astride-gallery-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.astride-gallery-thumbs {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0px;
+}
+
+.astride-gallery-caption {
+  text-align: center;
+  width: 100%;
+}
+/* =========================================
+   ASTRIDE TITLE — darker and clearer
+   ========================================= */
+
+.astride-brand {
+  color: #303832 !important;
+  margin-bottom: 12px !important;
+}
+
+.astride-hero-copy h1 {
+  color: #657568 !important;
+  font-weight: 400;
+  margin-bottom: 18px !important;
+}
+
+/* Add breathing space between hero text */
+.astride-tagline {
+  margin: 20px 0 16px !important;
+  color: #414b43 !important;
+  line-height: 1.5;
+}
+
+.astride-intro {
+  margin-top: 18px !important;
+  color: #4d574f !important;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SPACING BETWEEN SECTION HEADINGS
+   ========================================= */
+
+.astride-section-heading .astride-eyebrow,
+.astride-film-copy .astride-eyebrow {
+  margin-bottom: 20px !important;
+}
+
+.astride-section-heading h2,
+.astride-film-copy h2 {
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+  line-height: 1.15;
+}
+
+.astride-specifications-top h2 {
+  margin-top: 10px !important;
+  line-height: 1.15;
+}
+
+.astride-spec-heading h3 {
+  margin-top: 10px !important;
+  line-height: 1.4;
+}
+
+/* Slightly more separation between page sections */
+.astride-film-section,
+.astride-sensor-section,
+.astride-gaits-section {
+  padding-top: 28px !important;
+  padding-bottom: 28px !important;
+}
+
+/* Mobile spacing */
+@media (max-width: 640px) {
+  .astride-brand {
+    margin-bottom: 10px !important;
+  }
+
+  .astride-hero-copy h1 {
+    margin-bottom: 14px !important;
+  }
+
+  .astride-tagline {
+    margin: 16px 0 12px !important;
+  }
+
+  .astride-intro {
+    margin-top: 14px !important;
+  }
+
+  .astride-section-heading .astride-eyebrow,
+  .astride-film-copy .astride-eyebrow {
+    margin-bottom: 14px !important;
+  }
+
+  .astride-section-heading h2,
+  .astride-film-copy h2 {
+    margin-bottom: 14px !important;
+  }
+}
+/* Slightly reduced heading spacing */
+
+.astride-brand {
+  margin-bottom: 6px !important;
+}
+
+.astride-hero-copy h1 {
+  margin-bottom: 10px !important;
+}
+
+.astride-tagline {
+  margin-top: 10px !important;
+  margin-bottom: 8px !important;
+}
+
+.astride-intro {
+  margin-top: 8px !important;
+  line-height: 1.6 !important;
+}
+
+/* Section heading spacing */
+.astride-section-heading .astride-eyebrow,
+.astride-film-copy .astride-eyebrow {
+  margin-bottom: 12px !important;
+}
+
+.astride-section-heading h2,
+.astride-film-copy h2 {
+  margin-bottom: 12px !important;
+  line-height: 1.2 !important;
+}
+
+/* Technical headings */
+.astride-specifications-top .astride-eyebrow {
+  margin-bottom: 10px !important;
+}
+
+.astride-specifications-top h2 {
+  margin-bottom: 20px !important;
+}
+
+.astride-spec-heading {
+  margin-bottom: 12px !important;
+}
+
+.astride-spec-heading h3 {
+  margin-bottom: 12px !important;
+}
+
+/* Section spacing */
+.astride-film-section,
+.astride-sensor-section,
+.astride-gaits-section {
+  padding-top: 32px !important;
+  padding-bottom: 32px !important;
+}
+
+/* Final requested refinements: video scroll autoplay, gallery arrow, subtle heading gaps */
+.astride-film-frame {
+  position: relative;
+}
+
+.astride-film {
+  display: block;
+}
+
+.astride-gallery-stage {
+  position: relative;
+}
+
+.astride-gallery-next {
+  position: absolute;
+  right: clamp(12px, 2vw, 26px);
+  bottom: clamp(12px, 2vw, 24px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(48, 56, 50, 0.22);
+  border-radius: 50%;
+  color: #303832;
+  background: rgba(252, 252, 250, 0.92);
+  box-shadow: 0 4px 18px rgba(30, 38, 32, 0.08);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease, border-color 180ms ease;
+  z-index: 2;
+}
+
+.astride-gallery-next span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.astride-gallery-next:hover {
+  color: #fff;
+  background: #303832;
+  border-color: #303832;
+  transform: translateY(-2px);
+}
+
+.astride-gallery-next:focus-visible {
+  outline: 2px solid var(--astride-green);
+  outline-offset: 4px;
+}
+
+/* Keep a small, consistent gap between section eyebrow, title and copy. */
+.astride-film-copy .astride-eyebrow,
+.astride-section-heading .astride-eyebrow {
+  margin-bottom: 13px !important;
+}
+
+.astride-film-copy h2,
+.astride-section-heading h2 {
+  margin-top: 0 !important;
+  margin-bottom: 13px !important;
+}
+
+.astride-specifications-top .astride-eyebrow {
+  margin-bottom: 12px !important;
+}
+
+.astride-specifications-top h2 {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.astride-spec-heading .astride-spec-label {
+  margin-bottom: 8px !important;
+}
+
+.astride-spec-heading h3 {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+@media (max-width: 640px) {
+  .astride-gallery-next {
+    right: 10px;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .astride-film-copy .astride-eyebrow,
+  .astride-section-heading .astride-eyebrow {
+    margin-bottom: 10px !important;
+  }
+
+  .astride-film-copy h2,
+  .astride-section-heading h2 {
+    margin-bottom: 10px !important;
+  }
+}
+
+/* Gallery refinement: keep the next arrow attached to the actual product image */
+.astride-detail-page .astride-gallery-stage {
+  display: inline-flex !important;
+  position: relative;
+  width: fit-content !important;
+  max-width: 100%;
+  height: clamp(250px, 27vw, 340px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  vertical-align: top;
+}
+.astride-detail-page .astride-gallery {
+  text-align: left;
+}
+.astride-detail-page .astride-gallery-main {
+  display: block;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+}
+.astride-detail-page .astride-gallery-next {
+  right: 14px !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border-color: rgba(48, 56, 50, 0.18);
+  background: rgba(247, 247, 245, 0.88);
+  box-shadow: 0 2px 10px rgba(30, 38, 32, 0.07);
+}
+.astride-detail-page .astride-gallery-next:hover {
+  transform: translateY(calc(-50% - 2px));
+}
+.astride-detail-page .astride-gallery-footer {
+  width: fit-content;
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .astride-detail-page .astride-gallery-stage {
+    height: clamp(230px, 70vw, 310px);
+  }
+  .astride-detail-page .astride-gallery-next {
+    right: 9px !important;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Final ASTRIDE gallery and heading refinement
+   Keep the next-image button, but make it smaller and visually quieter. */
+.astride-detail-page .astride-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.astride-detail-page .astride-gallery-stage {
+  display: inline-flex !important;
+  position: relative !important;
+  width: fit-content !important;
+  max-width: 100%;
+  height: clamp(250px, 27vw, 340px);
+  margin-inline: auto;
+  overflow: visible !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.astride-detail-page .astride-gallery-main {
+  display: block;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.astride-detail-page .astride-gallery-next {
+  position: absolute !important;
+  right: 12px !important;
+  top: auto !important;
+  bottom: 12px !important;
+  display: grid;
+  place-items: center;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0;
+  border: 1px solid rgba(48, 56, 50, 0.18) !important;
+  border-radius: 50%;
+  background: rgba(247, 247, 245, 0.94) !important;
+  color: #303832;
+  box-shadow: 0 1px 5px rgba(30, 38, 32, 0.06) !important;
+  transform: none !important;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.astride-detail-page .astride-gallery-next span {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.astride-detail-page .astride-gallery-next:hover {
+  background: #ffffff !important;
+  border-color: rgba(48, 56, 50, 0.32) !important;
+  box-shadow: 0 3px 9px rgba(30, 38, 32, 0.1) !important;
+  transform: none !important;
+}
+
+/* More breathing room between section labels, headings and supporting copy */
+.astride-detail-page .astride-film-section,
+.astride-detail-page .astride-sensor-section,
+.astride-detail-page .astride-gaits-section {
+  padding-top: 30px !important;
+  padding-bottom: 30px !important;
+}
+
+.astride-detail-page .astride-film-copy .astride-eyebrow,
+.astride-detail-page .astride-section-heading .astride-eyebrow,
+.astride-detail-page .astride-specifications-top .astride-eyebrow {
+  margin-bottom: 16px !important;
+}
+
+.astride-detail-page .astride-film-copy h2,
+.astride-detail-page .astride-section-heading h2,
+.astride-detail-page .astride-specifications-top h2 {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+  line-height: 1.16;
+}
+
+.astride-detail-page .astride-film-copy > p:last-of-type,
+.astride-detail-page .astride-section-heading > p:last-child {
+  margin-top: 12px !important;
+  line-height: 1.65;
+}
+
+.astride-detail-page .astride-sensor-points {
+  margin-top: 18px !important;
+  row-gap: 18px !important;
+}
+
+.astride-detail-page .astride-gaits-sequence {
+  margin-top: 18px !important;
+}
+
+.astride-detail-page .astride-gait-sequence-item {
+  padding-top: 12px !important;
+  padding-bottom: 10px !important;
+}
+
+.astride-detail-page .astride-specifications {
+  padding-top: 30px !important;
+}
+
+.astride-detail-page .astride-specifications-top {
+  padding-bottom: 18px !important;
+}
+
+.astride-detail-page .astride-spec-group {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+}
+
+@media (max-width: 640px) {
+  .astride-detail-page .astride-gallery-stage {
+    height: clamp(230px, 70vw, 310px);
+  }
+
+  .astride-detail-page .astride-gallery-next {
+    right: 9px !important;
+    bottom: 9px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .astride-detail-page .astride-film-section,
+  .astride-detail-page .astride-sensor-section,
+  .astride-detail-page .astride-gaits-section {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+
+  .astride-detail-page .astride-film-copy .astride-eyebrow,
+  .astride-detail-page .astride-section-heading .astride-eyebrow,
+  .astride-detail-page .astride-specifications-top .astride-eyebrow {
+    margin-bottom: 13px !important;
+  }
+
+  .astride-detail-page .astride-film-copy h2,
+  .astride-detail-page .astride-section-heading h2,
+  .astride-detail-page .astride-specifications-top h2 {
+    margin-bottom: 13px !important;
+  }
+}
+
+
+/* =========================================================
+   ASTRIDE 3D HORSE MODEL — visual size only
+   Keeps the original section layout and text spacing.
+   ========================================================= */
+.astride-detail-page .astride-sensor-figure {
+  overflow: visible !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.astride-detail-page .astride-sensor-model {
+  display: block;
+  width: 100%;
+  height: 420px;
+  min-height: 420px;
+  max-width: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  transform: scale(1.2);
+  transform-origin: center center;
+}
+
+@media (max-width: 900px) {
+  .astride-detail-page .astride-sensor-model {
+    height: 380px;
+    min-height: 380px;
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 640px) {
+  .astride-detail-page .astride-sensor-model {
+    height: 320px;
+    min-height: 320px;
+    transform: scale(1.08);
+  }
+}
+
+
+/* =========================================================
+   ASTRIDE GAIT VIDEO — hide native player control overlays
+   Keeps the video visible and playing; does not alter layout,
+   section spacing, headings, margins or padding.
+   ========================================================= */
+.astride-detail-page .astride-gaits-video {
+  controls: none;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Chromium / Edge / Safari native video controls */
+.astride-detail-page .astride-gaits-video::-webkit-media-controls,
+.astride-detail-page .astride-gaits-video::-webkit-media-controls-enclosure,
+.astride-detail-page .astride-gaits-video::-webkit-media-controls-panel,
+.astride-detail-page .astride-gaits-video::-webkit-media-controls-overlay-play-button,
+.astride-detail-page .astride-gaits-video::-webkit-media-controls-fullscreen-button,
+.astride-detail-page .astride-gaits-video::-webkit-media-controls-picture-in-picture-button,
+.astride-detail-page .astride-gaits-video::-webkit-media-controls-toggle-closed-captions-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Prevent the browser context menu on the video surface */
+.astride-detail-page .astride-gaits-video {
+  -webkit-touch-callout: none;
+}
